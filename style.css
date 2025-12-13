@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+
+
+.google-sans-rgeat {
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+  font-variation-settings:
+    "GRAD" 0;
+}
+
+body {
+    background: linear-gradient(135deg, #060707, #411071);
+    color: white;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+
+    font-size: 48px;
+}
+
+.hero p {
+    margin-top: 10px;
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.projects {
+    background: #f4f4f4;
+    color: #333;
+    padding: 60px 40px;
+    border-radius: 40px 40px 0 0;
+    margin-top: 40px;
+    
+}
+
+.projects h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 150px;
+    perspective: 1000px;
+}
+.card a{
+  position: absolute;
+  inset: 0;                   
+  display: flex;
+  align-items: center;   
+  flex-direction: column-reverse;
+  margin-bottom: 10px;     
+  text-decoration: none;
+    
+  transform-style: preserve-3d;
+}
+.card .link{
+    pointer-events: auto
+    ;
+    width: 60%;
+}
+.card {
+     background: linear-gradient(135deg, #060707fd, #411071,#240740);
+  color:white;
+    padding: 20px 20px;
+    border-radius: 16px;
+    height:20em;
+    position: relative;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.4s, ;
+    display: flex;
+    flex-direction: column;
+    justify-content:center;
+    align-items: center;
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    transition: transform 0.9s ease-in-out,box-shadow 0.5s ease;
+    will-change: transform;
+    
+}
+.card .link{
+    background: #060707;
+    width:60%;
+     padding: 10px;
+     border-radius:10px;
+     color:#e8d9f7;
+     transition:box-shadow 0.2s ease;
+     transform: translateZ(0) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.8s ease-in-out, box-shadow 0.3s ease,height 0.9s ease-in-out;
+
+     
+     
+}
+
+.card:hover a .link{
+     transform: translateZ(100px) rotateX(-50deg) rotateY(0deg) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  height: 3em;
+  border:0.5px solid rgb(203, 201, 201);
+    
+
+}
+
+.card:hover {
+     transform: rotateX(50deg) rotateY(0deg) translateZ(-40px);
+ 
+    box-shadow: 0 10px 40px  #411071;
+    border:1px solid rgb(39, 7, 57);
+}
+
+.explain{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    
+   
+width:100%;
+height: auto;
+}
+.explain .logo{
+
+width: 20em;
+height:20em;
+border-radius:50%;
+ margin-top:10px;
+    margin-bottom:10px;
+background:linear-gradient(to top,rgb(38, 37, 37),white);
+transition: box-shadow 0.8s ease;
+ 
+}
+.explain .logo:hover{
+   background: url(ac.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-color:#c48fee;
+    box-shadow:0px 0px 25px  #8a30e49b;
+}
+.explain .word{
+width: 40em;
+height:20em;
+border:1px solid white;
+border-radius: 10px;
+ margin-top:10px;
+    margin-bottom:10px;
+   
+    text-align: center;
+
+}
+.explain .word:hover{
+    cursor: pointer;
+}
+
+.explain .word h1{
+     font-family: "Google Sans", sans-serif;
+     font-size: 50px;
+   
+}
+
+.explain .word  P{
+    color:#841eeb;
+    font-size:70px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s ease,transform 1s ease;
+}
+.explain .word  P:hover{
+    opacity: 0;
+    transform:translateY(-6px);
+}
+.explain .word #js{
+    color:#841eeb;
+    font-size:90px;
+    font-weight: bold;
+}
+.explain .word #use{
+    display: inline;
+     opacity: 1;
+    transform: translateX(0);
+    transition: opacity 1s ease,transform 1s ease;
+
+}
+.explain .word #use:hover{
+    opacity: 0;
+    transform:translateX(-6px);
+
+}
+.explain .word #and{
+    
+     opacity: 1;
+    transform: translateY(0);
+    transition: opacity 1s ease,transform 1s ease;
+
+}
+.explain .word #and:hover{
+    opacity: 0;
+    transform:translateY(6px);
+
+}
+
+.explain .word #html{
+    display: inline;
+    font-weight: bold;
+    opacity: 1;
+    transform: translateY(0);
+     transition: opacity 1s ease,transform 1s ease;
+
+}
+.explain .word #html:hover{
+    opacity: 0;
+    transform:translateY(6px);
+
+}
+footer{
+    text-align: center;
+    height:150px;
+    width:100%;
+    font-family: "Google Sans", sans-serif;
+    margin-top: 80px;
+}
