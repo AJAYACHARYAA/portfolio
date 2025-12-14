@@ -7,7 +7,7 @@
 
 
 
-.google-sans-rgeat {
+.google-sans{
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-weight: 200;
@@ -26,15 +26,31 @@ body {
     padding: 80px 20px;
 }
 
+
 .hero h1 {
 
-    font-size: 48px;
+    font-size: 50px;
+    transition: 600ms;}
+
+.hero h1:hover{
+  transform: scale(0.9,0.9);
+
 }
 
+
 .hero p {
-    margin-top: 10px;
+    display: inline-flex;
+    margin-top: 7px;
     font-size: 20px;
     opacity: 0.9;
+    transition:900ms;
+    padding:5px;
+}
+.hero p:hover{
+  transform:scale(0.9,0.9);
+  transform: translateY(4px);
+  color:#973cf2;
+  cursor: default;
 }
 
 .projects {
@@ -54,9 +70,11 @@ body {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 150px;
-    perspective: 1000px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(50px, 6vw, 120px);
+  max-width: 1200px;
+  margin: 0 auto;
+  perspective: 1000px;
 }
 .card a{
   position: absolute;
@@ -84,8 +102,6 @@ body {
     text-align: center;
     font-weight: 600;
     cursor: pointer;
-    font-weight: bold;
-    transition: transform 0.4s, ;
     display: flex;
     flex-direction: column;
     justify-content:center;
@@ -94,12 +110,15 @@ body {
     transform: translateZ(0);
     transition: transform 0.9s ease-in-out,box-shadow 0.5s ease;
     will-change: transform;
+    backface-visibility: hidden;
     
 }
 .card .link{
     background: #060707;
     width:60%;
      padding: 10px;
+     position: relative;
+     z-index: 2;
      border-radius:10px;
      color:#e8d9f7;
      transition:box-shadow 0.2s ease;
@@ -130,8 +149,11 @@ body {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    gap: 100px;
     justify-content: space-around;
-    
+    margin-top: -50px;
+    margin-bottom: -80px;
+    padding:5%;
    
 width:100%;
 height: auto;
@@ -141,10 +163,10 @@ height: auto;
 width: 20em;
 height:20em;
 border-radius:50%;
- margin-top:10px;
-    margin-bottom:10px;
+margin-top:10px;
+margin-bottom:10px;
 background:linear-gradient(to top,rgb(38, 37, 37),white);
-transition: box-shadow 0.8s ease;
+transition:800ms;
  
 }
 .explain .logo:hover{
@@ -153,22 +175,22 @@ transition: box-shadow 0.8s ease;
     background-position: center;
     background-size: cover;
     background-color:#c48fee;
-    box-shadow:0px 0px 25px  #8a30e49b;
+    box-shadow:0px 0px 30px  #8a30e49b;
 }
 .explain .word{
-width: 40em;
-height:20em;
-border:1px solid white;
+width: min(90%,40em);
+height:auto;
+border:0px solid white;
 border-radius: 10px;
+padding: 20px;
  margin-top:10px;
     margin-bottom:10px;
    
     text-align: center;
+    transition: 800ms;
 
 }
-.explain .word:hover{
-    cursor: pointer;
-}
+
 
 .explain .word h1{
      font-family: "Google Sans", sans-serif;
@@ -176,25 +198,35 @@ border-radius: 10px;
    
 }
 
-.explain .word  P{
+.explain .word  p{
     color:#841eeb;
     font-size:70px;
     opacity: 1;
     transform: translateY(0);
     transition: opacity 1s ease,transform 1s ease;
+    
 }
-.explain .word  P:hover{
+.explain .word:hover p{
     opacity: 0;
     transform:translateY(-6px);
+    cursor: default;
 }
 .explain .word #js{
     color:#841eeb;
     font-size:90px;
     font-weight: bold;
+    opacity: 1;
+    transition: 900ms;
+}
+.explain .word #js:hover{
+   opacity: 0;
+    transform:translateY(-6px);
+    cursor: default;
 }
 .explain .word #use{
     display: inline;
      opacity: 1;
+     padding-right: 15px;
     transform: translateX(0);
     transition: opacity 1s ease,transform 1s ease;
 
@@ -202,10 +234,11 @@ border-radius: 10px;
 .explain .word #use:hover{
     opacity: 0;
     transform:translateX(-6px);
+    cursor: default;
 
 }
 .explain .word #and{
-    
+    display:inline;
      opacity: 1;
     transform: translateY(0);
     transition: opacity 1s ease,transform 1s ease;
@@ -214,6 +247,7 @@ border-radius: 10px;
 .explain .word #and:hover{
     opacity: 0;
     transform:translateY(6px);
+    cursor: default;
 
 }
 
@@ -228,6 +262,7 @@ border-radius: 10px;
 .explain .word #html:hover{
     opacity: 0;
     transform:translateY(6px);
+    cursor: default;
 
 }
 footer{
@@ -236,4 +271,69 @@ footer{
     width:100%;
     font-family: "Google Sans", sans-serif;
     margin-top: 80px;
+}
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .explain {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .grid {
+    gap: 30px;
+  }
+
+  .card {
+    height: auto;
+    padding: 30px 20px;
+  }
+}
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr; 
+  }
+}
+
+
+.explain .logo {
+  position: relative;
+}
+
+.explain .logo::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.3);
+  animation: spin 20s linear infinite;
+  opacity: 0;
+}
+
+.explain .logo:hover::before {
+  opacity: 1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.explain .logo::after{
+  content: "";
+  position: absolute;
+  font-size: 14px;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.explain .logo:hover::after {
+  opacity: 1;
 }
